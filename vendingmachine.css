@@ -1,0 +1,628 @@
+/* Universal reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Soft Cream & Pink Gingham Backdrop (Matches Ref 1 & Ref 3) */
+body {
+  background-color: #f7eef2;
+  background-image:
+    linear-gradient(45deg, rgba(255, 168, 208, 0.35) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255, 168, 208, 0.35) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(255, 168, 208, 0.35) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(255, 168, 208, 0.35) 75%);
+  background-size: 32px 32px;
+  background-position: 0 0, 0 16px, 16px -16px, -16px 0;
+  color: #3a1d36;
+  font-family: 'Courier New', Courier, monospace;
+  padding: 18px 14px 40px;
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+/* =========================================================
+   PERIWINKLE Y2K MONITOR FRAME & TITLE BAR (Matches Ref 3)
+   ========================================================= */
+header {
+  background: linear-gradient(90deg, #7492e8 0%, #9ab0f5 55%, #f49ac2 100%);
+  border: 3px solid #495a9c;
+  border-bottom: 2px solid #495a9c;
+  border-radius: 18px 18px 0 0;
+  padding: 10px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.65);
+}
+
+header h1 {
+  font-size: 18px;
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 0 #495a9c;
+}
+
+header h1::before {
+  content: "🐰 ";
+}
+
+/* Rhythm-Game Style Points Pill (Matches Ref 2) */
+.points-hud {
+  background: #fff6fa;
+  border: 2px solid #e64998;
+  border-radius: 999px;
+  color: #d6287f;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: bold;
+  box-shadow: 0 2px 0 #e64998;
+}
+
+/* =========================================================
+   MAIN RETRO OS WINDOW & INNER SCREEN
+   ========================================================= */
+main {
+  position: relative;
+  background: #8ba3eb;
+  border: 3px solid #495a9c;
+  border-top: none;
+  border-radius: 0 0 22px 22px;
+  padding: 14px 14px 24px;
+  box-shadow: 0 8px 0 #5b6eb5, 0 14px 24px rgba(73, 90, 156, 0.28);
+}
+
+/* Inner Pastel Sky-to-Pink Screen (#icon section) */
+#icon {
+  background: linear-gradient(180deg, #cfe0ff 0%, #f9d5e5 65%, #d6f599 100%);
+  border: 2.5px solid #495a9c;
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: inset 0 2px 8px rgba(73, 90, 156, 0.25);
+}
+
+/* Retro OS Sub-Window Header ("Pick") */
+#icon h2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  font-size: 14px;
+  font-weight: 900;
+  color: #ffffff;
+  background: linear-gradient(90deg, #ff6eb4 0%, #9ab0f5 100%);
+  border: 2px solid #495a9c;
+  border-radius: 8px 8px 0 0;
+  padding: 5px 10px;
+  margin-bottom: 12px;
+  text-shadow: 1px 1px 0 #495a9c;
+}
+
+#icon h2::before {
+  content: "✿ PICK YOUR REWARD";
+}
+
+#icon h2::after {
+  content: "[ _ ][ □ ][ × ]";
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+/* =========================================================
+   POLAROID & RHYTHM-PAD VENDING TILES (Matches Ref 1 & Ref 2)
+   ========================================================= */
+.button-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+@media (max-width: 650px) {
+  .button-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+}
+
+.my-btn {
+  position: relative;
+  /* Locks the green bottom sub-box to an exact 58px height on every card */
+  background: linear-gradient(
+    180deg,
+    #fff8fb 0%,
+    #ffe6f2 calc(100% - 58px),
+    #c9f26b calc(100% - 58px),
+    #b5e64c 100%
+  );
+  padding: 10px 6px 7px;
+  width: 100%;
+  min-height: 162px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  border: 2px solid #495a9c;
+  border-radius: 10px;
+  color: #3a1d36;
+  font-family: 'Courier New', monospace;
+  box-shadow: 0 4px 0 #495a9c;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.my-btn:hover {
+  transform: translateY(-2px);
+  border-color: #e64998;
+}
+
+/* Fixed 76px box keeps every icon the exact same height so text below never shifts */
+.my-btn img {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  margin: 2px auto 12px;
+  filter: brightness(0);
+  transition: transform 0.15s ease;
+}
+
+/* Sits cleanly inside the top of the green sub-box and aligns across all cards */
+.my-btn span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 26px;
+  font-size: 11.5px;
+  font-weight: bold;
+  line-height: 1.1;
+  color: #2b1428;
+  margin-top: auto;
+}
+
+/* Sits neatly at the bottom of the green sub-box */
+.my-btn small {
+  margin-top: 4px;
+  background: #ffffff;
+  border: 1.5px solid #e64998;
+  border-radius: 999px;
+  color: #e64998;
+  padding: 1px 9px;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+/* =========================================================
+   SELECTED STATE (Matches the exact same 58px green sub-box)
+   ========================================================= */
+.my-btn.selected {
+  background: linear-gradient(
+    180deg,
+    #ff9ed2 0%,
+    #ff6eb4 calc(100% - 58px),
+    #d9ff70 calc(100% - 58px),
+    #c2f04d 100%
+  );
+  border: 2.5px solid #ffffff;
+  box-shadow:
+    0 0 0 2.5px #e64998,
+    0 5px 0 #495a9c,
+    0 0 14px rgba(255, 110, 180, 0.85);
+  transform: translateY(-3px);
+}
+
+
+
+/* =========================================================
+   "JOIN / CONFIRM" RETRO BUTTON (Matches Ref 3)
+   ========================================================= */
+.confirm-btn {
+  display: block;
+  margin: 16px auto 2px;
+  padding: 10px 26px;
+  background: linear-gradient(180deg, #8aa6f5 0%, #6887e0 100%);
+  color: #ffffff;
+  border: 2.5px solid #495a9c;
+  border-radius: 8px;
+  font-family: 'Courier New', monospace;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  text-shadow: 1.5px 1.5px 0 #495a9c;
+  cursor: pointer;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.7), 0 4px 0 #495a9c;
+  transition: transform 0.1s ease;
+}
+
+.confirm-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #495a9c;
+}
+
+/* =========================================================
+   LOWER VENDING DISPENSER SLOT (Matches Bottom of Ref 3)
+   ========================================================= */
+#receipt {
+  margin-top: 16px;
+  background: #768ed9;
+  border: 2.5px solid #495a9c;
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: inset 0 3px 6px rgba(45, 58, 112, 0.35);
+}
+
+#receipt h2 {
+  text-align: center;
+  font-size: 13px;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+  text-shadow: 1px 1px 0 #495a9c;
+}
+
+/* Dispenser Slot Slit */
+#receipt h2::after {
+  content: "";
+  display: block;
+  width: 65%;
+  height: 10px;
+  margin: 6px auto 0;
+  background: #36457d;
+  border: 2px solid #495a9c;
+  border-radius: 999px;
+  box-shadow: inset 0 3px 4px rgba(0, 0, 0, 0.6);
+}
+
+/* =========================================================
+   TICKET + RECEIPT STAGE & DIE-CUT OC STICKERS
+   ========================================================= */
+/* Clip the top of the slot so the strip emerges from inside */
+.receiptmaker {
+  overflow: hidden;
+  padding-top: 2px;
+}
+
+/* Smooth Single-Motion Slide Out of the Dispenser Slot */
+@keyframes smoothSlideOut {
+  0% {
+    transform: translateY(-105%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Wrapper holding the attached Ticket + Receipt as one connected strip */
+.print-strip {
+  position: relative;
+  max-width: 360px;
+  margin: 0 auto;
+  animation: smoothSlideOut 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transform-origin: top center;
+}
+
+/* Remove the gap so the Ticket sits flush/attached right on top of the Receipt */
+.print-strip .prize-ticket {
+  margin-bottom: 0;
+  border-bottom: 2.5px dashed #111111;
+  box-shadow: none;
+}
+
+/* Adjust the ticket's bottom tear-off notch so it blends cleanly into the white receipt */
+.print-strip .prize-ticket::after {
+  background: #ffffff;
+}
+
+/* Die-Cut Stickers pop onto the strip right as it finishes sliding out */
+@keyframes stickerSlap {
+  0% {
+    opacity: 0;
+    transform: scale(1.35) rotate(0deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(0.95) rotate(8deg);
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.oc-sticker {
+  opacity: 0;
+  animation: stickerSlap 0.3s ease-out 0.75s forwards;
+}
+
+.oc-sticker {
+  position: absolute;
+  width: 84px;
+  height: auto;
+  z-index: 15;
+  pointer-events: none;
+  filter:
+    drop-shadow(2.5px 0 0 #ffffff)
+    drop-shadow(-2.5px 0 0 #ffffff)
+    drop-shadow(0 2.5px 0 #ffffff)
+    drop-shadow(0 -2.5px 0 #ffffff)
+    drop-shadow(0 4px 6px rgba(73, 90, 156, 0.55));
+}
+
+.sticker-top-right {
+  top: -16px;
+  right: -10px;
+  transform: rotate(10deg);
+}
+
+.sticker-mid-left {
+  top: 230px;
+  left: -18px;
+  transform: rotate(-12deg);
+}
+
+.sticker-bottom-right {
+  bottom: -14px;
+  right: -12px;
+  transform: rotate(7deg);
+}
+
+/* =========================================================
+   1. BLACK DITHERED PRIZE TICKET
+   ========================================================= */
+.prize-ticket {
+  position: relative;
+  display: flex;
+  text-align: left;
+  background-color: #050505;
+  background-image:
+    radial-gradient(circle at 25% 50%, rgba(120, 120, 120, 0.35) 2px, transparent 2px),
+    radial-gradient(circle at 75% 50%, rgba(120, 120, 120, 0.35) 2px, transparent 2px);
+  background-size: 8px 8px;
+  color: #ffffff;
+  border: 2.5px solid #ffffff;
+  margin-bottom: 22px;
+  overflow: visible;
+  font-family: 'Arial Black', Impact, sans-serif;
+  box-shadow: 0 6px 14px rgba(54, 69, 125, 0.45);
+}
+
+.prize-ticket::before,
+.prize-ticket::after {
+  content: "";
+  position: absolute;
+  right: 27%;
+  width: 16px;
+  height: 16px;
+  background: #768ed9;
+  border-radius: 50%;
+  z-index: 5;
+}
+.prize-ticket::before { top: -9px; }
+.prize-ticket::after  { bottom: -9px; }
+
+.ticket-main {
+  width: 73%;
+  padding: 10px 12px;
+  border-right: 2px dashed #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.ticket-header-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 8.5px;
+  line-height: 1.15;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.ticket-prize-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.prize-word {
+  font-family: Impact, 'Arial Narrow Bold', sans-serif;
+  font-size: 56px;
+  line-height: 0.88;
+  letter-spacing: -1px;
+  transform: scaleY(1.18);
+  display: inline-block;
+}
+
+.prize-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.prize-bars {
+  font-family: 'Courier New', monospace;
+  font-size: 20px;
+  letter-spacing: 2px;
+  line-height: 1;
+}
+
+.prize-reward-label {
+  font-family: 'Courier New', monospace;
+  font-size: 10.5px;
+  color: #ff9ed2;
+  font-weight: bold;
+}
+
+.ticket-stub {
+  width: 27%;
+  padding: 8px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: #000000;
+}
+
+.vertical-wave {
+  writing-mode: horizontal-tb;
+  font-family: 'Courier New', monospace;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: #ffffff;
+}
+
+.ascii-oc-portrait {
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  line-height: 1.2;
+  font-weight: bold;
+  color: #ff9ed2;
+  white-space: pre;
+  text-align: center;
+}
+
+
+/* =========================================================
+2. WHITE THERMAL RECEIPT + PNG GRAPHICS
+========================================================= */
+.paper-receipt {
+position: relative;
+text-align: left;
+background: #ffffff;
+color: #111111;
+padding: 22px 20px 18px;
+max-width: 360px;
+margin: 0 auto;
+font-family: 'Helvetica Neue', Arial, sans-serif;
+box-shadow: 0 8px 18px rgba(54, 69, 125, 0.45);
+overflow: hidden;
+}
+.rcp-jellyfish-img {
+position: absolute;
+top: 8px;
+left: 8px;
+width: 72px;
+height: auto;
+pointer-events: none;
+z-index: 1;
+}
+.rcp-title-block {
+position: relative;
+z-index: 2;
+text-align: center;
+margin-top: 4px;
+}
+.rcp-title-block h3 {
+font-size: 22px;
+font-weight: 800;
+letter-spacing: 0.5px;
+margin-bottom: 4px;
+}
+.rcp-sub {
+font-size: 13px;
+letter-spacing: 0.4px;
+margin-bottom: 4px;
+}
+.rcp-machine-name {
+font-size: 14px;
+line-height: 1.3;
+margin-bottom: 6px;
+}
+.rcp-timestamp {
+font-size: 13px;
+font-weight: 800;
+line-height: 1.3;
+}
+.rcp-dotted-line {
+border-top: 3px dotted #111111;
+margin: 12px 0;
+}
+.rcp-month-counter {
+text-align: center;
+font-size: 13px;
+line-height: 1.35;
+}
+.rcp-items-wrapper {
+position: relative;
+min-height: 120px;
+padding: 6px 0;
+}
+.rcp-butterfly-img {
+position: absolute;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+width: 125px;
+height: auto;
+opacity: 0.85;
+pointer-events: none;
+z-index: 1;
+}
+.receipt-row {
+position: relative;
+z-index: 2;
+display: flex;
+justify-content: space-between;
+font-size: 14px;
+margin: 8px 0;
+}
+.winged-divider {
+position: relative;
+z-index: 2;
+text-align: center;
+font-size: 15px;
+letter-spacing: 1px;
+margin: 10px 0 14px;
+color: #111111;
+}
+.rcp-total-wrapper {
+position: relative;
+display: flex;
+align-items: flex-start;
+gap: 18px;
+min-height: 125px;
+}
+.rcp-total-label {
+position: relative;
+z-index: 2;
+font-size: 14px;
+font-weight: 500;
+min-width: 45px;
+}
+.rcp-cost-column {
+position: relative;
+z-index: 2;
+font-size: 13.5px;
+line-height: 1.75;
+}
+.rcp-flower-img {
+position: absolute;
+right: -8px;
+bottom: -10px;
+width: 105px;
+height: auto;
+pointer-events: none;
+z-index: 1;
+}
+.rcp-soundwave {
+position: relative;
+z-index: 2;
+text-align: center;
+margin-top: 18px;
+font-family: 'Courier New', monospace;
+font-size: 15px;
+font-weight: bold;
+letter-spacing: 1px;
+}
